@@ -1,0 +1,102 @@
+/* ==========================================================================
+   INDUSIND BANK DESIGN SYSTEM TOKENS - VISUAL POLISH PASS
+   Brand Maroon: #85142a | Brand Gold: #cfa052 | Surface Background: #FAF7F6
+   ========================================================================== */
+
+:root {
+  /* Brand Maroon Palette */
+  --color-maroon-primary: #85142a;
+  --color-maroon-dark: #670f21;
+  --color-maroon-deep: #500a18;
+  --color-maroon-light: #a31934;
+  --color-maroon-surface: #fbf1f3;
+  --color-maroon-subtle: #f7e6e9;
+  --color-maroon-border: #eddfe2;
+
+  /* Brand Luxury Gold Palette */
+  --color-gold-primary: #cfa052;
+  --color-gold-dark: #b5863c;
+  --color-gold-light: #f4e3be;
+  --color-gold-accent: #e5c158;
+  --color-gold-surface: #fdfaf3;
+
+  /* Neutrals & Surfaces */
+  --color-surface-bg: #FAF7F6;
+  --color-surface-card: #ffffff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-border-card: #f0ecea;
+
+  /* Semantic Feedback */
+  --color-success: #059669;
+  --color-success-bg: #ecfdf5;
+  --color-error: #dc2626;
+  --color-error-bg: #fef2f2;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+
+  /* Typography Scale */
+  --font-family-sans: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+
+  /* Soft Layered Shadows */
+  --shadow-subtle: 0 1px 3px rgba(80, 20, 30, 0.04);
+  --shadow-card: 0 4px 20px rgba(80, 20, 30, 0.06);
+  --shadow-card-hover: 0 8px 24px rgba(80, 20, 30, 0.09);
+  --shadow-elevated: 0 12px 32px rgba(80, 20, 30, 0.12);
+
+  /* Radius Scale */
+  --radius-card: 18px;
+}
+
+/* Tabular Numerals for Sans-serif Financial Data */
+.tabular-nums,
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-feature-settings: 'tnum';
+  font-feature-settings: 'tnum';
+}
+
+/* WCAG AA Visible Focus Ring (2px maroon with 2px offset) */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-maroon-primary);
+  outline-offset: 2px;
+}
+
+/* Card Hover Lift Motion */
+.card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Subtle maroon gradient with faint gold accent line */
+.hero-gradient {
+  background: linear-gradient(135deg, #591024 0%, #85142a 55%, #670f21 100%);
+  border-top: 2px solid var(--color-gold-primary);
+}
+
+/* Realistic Credit Card Aspect Ratio (85.6mm x 53.98mm = 1.586 : 1) */
+.card-aspect-ratio {
+  aspect-ratio: 1.586 / 1;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-hover:hover {
+    transform: none !important;
+  }
+}

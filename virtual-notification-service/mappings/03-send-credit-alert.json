@@ -1,0 +1,25 @@
+{
+  "id": "10000000-0000-0000-0000-000000000003",
+  "name": "Send Credit Notification [From Started -> AlertDispatched]",
+  "priority": 3,
+  "scenarioName": "NotificationInboxLifecycle",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "AlertDispatched",
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/api(/v1)?/notifications/send",
+    "bodyPatterns": [
+      {
+        "matchesJsonPath": "$[?(@.transactionType =~ /.*CREDIT.*/i)]"
+      }
+    ]
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2"
+    },
+    "body": "{\"id\": {{randomInt lower=100 upper=9999}}, \"customerId\": {{#if (jsonPath request.body '$.customerId')}}{{jsonPath request.body '$.customerId'}}{{else}}1{{/if}}, \"customerName\": \"{{#if (jsonPath request.body '$.customerName')}}{{jsonPath request.body '$.customerName'}}{{else}}Valued Customer{{/if}}\", \"customerEmail\": \"{{#if (jsonPath request.body '$.customerEmail')}}{{jsonPath request.body '$.customerEmail'}}{{else}}customer1@indusind.bank{{/if}}\", \"accountNumber\": \"{{#if (jsonPath request.body '$.accountNumber')}}{{jsonPath request.body '$.accountNumber'}}{{else}}INDUS100200300{{/if}}\", \"transactionReference\": \"{{#if (jsonPath request.body '$.transactionReference')}}{{jsonPath request.body '$.transactionReference'}}{{else}}TXN-{{randomInt lower=100000 upper=999999}}{{/if}}\", \"amount\": {{#if (jsonPath request.body '$.amount')}}{{jsonPath request.body '$.amount'}}{{else}}0{{/if}}, \"type\": \"CREDIT_ALERT\", \"channel\": \"{{#if (jsonPath request.body '$.channel')}}{{jsonPath request.body '$.channel'}}{{else}}SMS{{/if}}\", \"title\": \"{{#if (jsonPath request.body '$.customTitle')}}{{jsonPath request.body '$.customTitle'}}{{else}}Money Credited: INR {{#if (jsonPath request.body '$.amount')}}{{jsonPath request.body '$.amount'}}{{else}}0{{/if}}{{/if}}\", \"message\": \"{{#if (jsonPath request.body '$.customMessage')}}{{jsonPath request.body '$.customMessage'}}{{else}}IndusInd Bank Alert (WireMock Simulated): Your account has been CREDITED with INR {{#if (jsonPath request.body '$.amount')}}{{jsonPath request.body '$.amount'}}{{else}}0{{/if}}.{{/if}}\", \"status\": \"DELIVERED\", \"createdAt\": \"{{now format='yyyy-MM-dd'}}T{{now format='HH:mm:ss'}}\", \"readAt\": null}"
+  }
+}

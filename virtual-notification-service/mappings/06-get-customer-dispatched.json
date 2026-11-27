@@ -1,0 +1,73 @@
+{
+  "id": "10000000-0000-0000-0000-000000000006",
+  "name": "Get Customer Notifications [State: AlertDispatched]",
+  "priority": 5,
+  "scenarioName": "NotificationInboxLifecycle",
+  "requiredScenarioState": "AlertDispatched",
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api(/v1)?/notifications/customer/[0-9]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2",
+      "X-WireMock-Scenario-State": "AlertDispatched"
+    },
+    "jsonBody": [
+      {
+        "id": 1003,
+        "customerId": 1,
+        "customerName": "Aarav Sharma",
+        "customerEmail": "customer1@indusind.bank",
+        "accountNumber": "INDUS100200300",
+        "transactionReference": "TXN-WIREMOCK-LIVE",
+        "amount": 1000.00,
+        "type": "DEBIT_ALERT",
+        "channel": "SMS",
+        "title": "New Alert Dispatched [WireMock Stateful Scenario]",
+        "message": "Simulated via WireMock: Real-time transaction/security notification captured by WireMock on port 8082 and reflected in your inbox.",
+        "status": "DELIVERED",
+        "createdAt": "{{now format='yyyy-MM-dd'}}T{{now format='HH:mm:ss'}}",
+        "readAt": null
+      },
+      {
+        "id": 1002,
+        "customerId": 1,
+        "customerName": "Aarav Sharma",
+        "customerEmail": "customer1@indusind.bank",
+        "accountNumber": "INDUS100200300",
+        "transactionReference": "SEC-LOGIN-001",
+        "amount": 0,
+        "type": "SECURITY_ALERT",
+        "channel": "EMAIL",
+        "title": "IndusInd NetBanking Login Alert [WireMock Virtual]",
+        "message": "Simulated via WireMock: A new login session was established on your IndusInd NetBanking account. If this wasn't you, lock your card immediately.",
+        "status": "DELIVERED",
+        "createdAt": "{{now offset='-30 minutes' format='yyyy-MM-dd'}}T{{now offset='-30 minutes' format='HH:mm:ss'}}",
+        "readAt": null
+      },
+      {
+        "id": 1001,
+        "customerId": 1,
+        "customerName": "Aarav Sharma",
+        "customerEmail": "customer1@indusind.bank",
+        "accountNumber": "INDUS100200300",
+        "transactionReference": "TXN-INIT-001",
+        "amount": 5000.00,
+        "type": "CREDIT_ALERT",
+        "channel": "SMS",
+        "title": "Money Credited: INR 5,000.00 [WireMock Virtual]",
+        "message": "Simulated via WireMock: Your A/C INDUS100200300 has been CREDITED with INR 5,000.00 for 'Initial Welcome Deposit'. Txn Ref: TXN-INIT-001.",
+        "status": "DELIVERED",
+        "createdAt": "{{now offset='-2 hours' format='yyyy-MM-dd'}}T{{now offset='-2 hours' format='HH:mm:ss'}}",
+        "readAt": null
+      }
+    ]
+  },
+  "metadata": {
+    "group": "Inbox",
+    "description": "Returns 3 notifications after POST /send triggers AlertDispatched scenario state"
+  }
+}

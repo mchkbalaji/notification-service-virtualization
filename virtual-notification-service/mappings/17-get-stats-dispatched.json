@@ -1,0 +1,26 @@
+{
+  "id": "10000000-0000-0000-0000-000000000017",
+  "name": "Get Notification Stats [State: AlertDispatched]",
+  "priority": 3,
+  "scenarioName": "NotificationInboxLifecycle",
+  "requiredScenarioState": "AlertDispatched",
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api(/v1)?/notifications/stats"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2"
+    },
+    "jsonBody": {
+      "totalNotifications": 3,
+      "unreadNotifications": 3,
+      "smsDispatched": 3,
+      "emailDispatched": 3,
+      "inAppDispatched": 3,
+      "deliverySuccessRate": 99.9
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "10000000-0000-0000-0000-000000000019",
+  "name": "Count Customer Notifications by Status",
+  "priority": 6,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api(/v1)?/notifications/customer/[0-9]+/(SENT|DELIVERED|READ|FAILED)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2"
+    },
+    "body": "2"
+  }
+}

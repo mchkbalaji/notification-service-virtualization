@@ -1,0 +1,19 @@
+{
+  "id": "10000000-0000-0000-0000-000000000010",
+  "name": "Get Unread Notifications [State: AllRead]",
+  "priority": 5,
+  "scenarioName": "NotificationInboxLifecycle",
+  "requiredScenarioState": "AllRead",
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api(/v1)?/notifications/unread/[0-9]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2"
+    },
+    "jsonBody": []
+  }
+}

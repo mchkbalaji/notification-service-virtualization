@@ -1,0 +1,34 @@
+{
+  "id": "10000000-0000-0000-0000-000000000014",
+  "name": "Mark Single Notification as Read (PUT /{id}/read)",
+  "priority": 4,
+  "scenarioName": "NotificationInboxLifecycle",
+  "newScenarioState": "AllRead",
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/api(/v1)?/notifications/[0-9]+/read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2"
+    },
+    "jsonBody": {
+      "id": 1001,
+      "customerId": 1,
+      "customerName": "Aarav Sharma",
+      "customerEmail": "customer1@indusind.bank",
+      "accountNumber": "INDUS100200300",
+      "transactionReference": "TXN-INIT-001",
+      "amount": 5000.00,
+      "type": "CREDIT_ALERT",
+      "channel": "SMS",
+      "title": "Notification Marked Read [WireMock Virtual]",
+      "message": "Marked as READ in WireMock virtual notification service.",
+      "status": "READ",
+      "createdAt": "{{now offset='-1 hours' format='yyyy-MM-dd'}}T{{now offset='-1 hours' format='HH:mm:ss'}}",
+      "readAt": "{{now format='yyyy-MM-dd'}}T{{now format='HH:mm:ss'}}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    background-color: #FAF7F6;
+    color: #0f172a;
+    font-family: var(--font-family-sans);
+    line-height: 1.5;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Accessible visible focus states */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #85142a;
+    outline-offset: 2px;
+  }
+}
+
+/* Premium Bank Card Shadow Utility */
+.shadow-banking-card {
+  box-shadow: 0 4px 20px rgba(80, 20, 30, 0.06);
+}
+
+.shadow-banking-hover {
+  box-shadow: 0 8px 24px rgba(80, 20, 30, 0.1);
+}
+
+/* Glassmorphism & Metallic Card */
+.bank-card-gradient {
+  background: linear-gradient(135deg, #591024 0%, #85142a 50%, #3d0713 100%);
+}
+
+/* Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

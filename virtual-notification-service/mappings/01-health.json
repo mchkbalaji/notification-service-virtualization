@@ -1,0 +1,28 @@
+{
+  "id": "10000000-0000-0000-0000-000000000001",
+  "name": "Notification Health Check (Virtualized)",
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api(/v1)?/notifications(/|/health)"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2"
+    },
+    "jsonBody": {
+      "service": "IndusInd Notification Service (WireMock Virtualized)",
+      "status": "UP",
+      "port": 8082,
+      "virtualized": true,
+      "simulator": "WireMock 3.13.2",
+      "timestamp": "{{now format='yyyy-MM-dd'}}T{{now format='HH:mm:ss'}}"
+    }
+  },
+  "metadata": {
+    "group": "Health",
+    "description": "Simulates GET /api/notifications/health with live WireMock timestamp templating"
+  }
+}

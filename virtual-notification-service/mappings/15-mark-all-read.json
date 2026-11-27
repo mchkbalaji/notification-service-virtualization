@@ -1,0 +1,21 @@
+{
+  "id": "10000000-0000-0000-0000-000000000015",
+  "name": "Mark All Customer Notifications Read (PUT /customer/{id}/read-all)",
+  "priority": 4,
+  "scenarioName": "NotificationInboxLifecycle",
+  "newScenarioState": "AllRead",
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/api(/v1)?/notifications/customer/[0-9]+/read-all"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Virtualized-By": "WireMock-3.13.2"
+    },
+    "jsonBody": {
+      "message": "All notifications marked as read (WireMock Scenario transitioned to AllRead)"
+    }
+  }
+}
